@@ -41,7 +41,7 @@ a{color:var(--deep);font-weight:600}:focus-visible{outline:3px solid var(--accen
 nav{display:none}
 body.app main{max-width:1240px;margin-left:220px;grid-template-columns:minmax(0,1fr)}
 body.app nav{display:flex;flex-direction:column;gap:4px;position:fixed;inset:0 auto 0 0;width:220px;padding:24px 14px;background:#1c1226;z-index:5}
-nav button{background:none;text-align:left;color:#bcd0c7}nav button[aria-current]{background:#ffffff1a;color:#fff;box-shadow:inset 3px 0 var(--accent)}
+nav button{background:none;text-align:left;color:#cfc4da}nav button[aria-current]{background:#ffffff1a;color:#fff;box-shadow:inset 3px 0 var(--accent)}
 #badge{background:var(--accent);color:#1d1400;border-radius:99px;padding:0 7px;margin-left:6px}#badge:empty{display:none}
 body.app .card,body.app #out{display:none}
 body.app[data-tab=rewards] .card{display:block;position:static;max-width:420px}
@@ -123,7 +123,7 @@ body[data-view=my] main>#title{margin:8px 0 -14px;text-align:center}body[data-vi
 .send.email,:root[data-theme=dark] a.send.email{background:var(--brand);color:var(--on)}:root[data-theme=dark] a.send,:root[data-theme=dark] #wa{color:#fff}:root[data-theme=dark] a.send.email{color:var(--on)}
 body.app #out,body.app[data-tab=more] #out,body.app[data-tab=admin] #out{display:none}
 body,button,input,select,textarea,summary,dialog{font-family:'Bricolage Grotesque',system-ui,sans-serif}
-body.app[data-tab=overview] #title{display:none}
+body.app:not(.form)[data-tab=overview] #title{display:none}
 body.app nav{overflow-y:auto}nav button{flex:none}
 #navFoot{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:12px;border-top:1px solid #ffffff22}
 #navFoot #navOut{flex:1}
@@ -135,11 +135,15 @@ body.app #bar{display:flex;align-items:center;gap:12px;position:fixed;inset:0 0 
 #bar button{background:none;padding:4px 8px;font-size:24px;line-height:1}
 body.app nav{z-index:20;width:250px;transform:translateX(-100%);visibility:hidden;transition:.2s;padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 body.app.menu nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0008}}
+#navFoot{flex-direction:column;align-items:stretch;gap:4px}
+#navFoot #mode{width:100%;height:auto;border-radius:10px;padding:11px 18px;text-align:left;justify-content:flex-start;background:none;color:#cfc4da;font-size:14px;white-space:pre}
+body.app.form .card{display:block;position:static;max-width:420px}
+body.setup nav [data-go]{display:none}
 </style>
 </head>
 <body data-view="auth">
 <header id="bar"><button type="button" id="burger" aria-label="Open menu" aria-expanded="false">☰</button><div class="pk "><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%234b1d6b%22/%3E%3Cpath%20d%3D%22M8.5%2013.3A8%208%200%201%201%208.5%2018.7M7.5%208v5.5H13%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223%22%20fill%3D%22%23f0ad24%22/%3E%3C/svg%3E" alt="">Perkback</div></header>
-<nav id="nav" aria-label="Sections"><div class="pk "><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%234b1d6b%22/%3E%3Cpath%20d%3D%22M8.5%2013.3A8%208%200%201%201%208.5%2018.7M7.5%208v5.5H13%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223%22%20fill%3D%22%23f0ad24%22/%3E%3C/svg%3E" alt="">Perkback</div><button type="button" data-go="overview">Overview</button><button type="button" data-go="checkin">Check-in<b id="badge"></b></button><button type="button" data-go="customers">Customers</button><button type="button" data-go="messages">Follow-ups</button><button type="button" data-go="rewards">Rewards</button><button type="button" data-go="reports">Reports</button><button type="button" data-go="more">More</button><button type="button" data-go="admin" hidden>Admin</button><div id="navFoot"><button type="button" id="navOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div></nav>
+<nav id="nav" aria-label="Sections"><div class="pk "><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%234b1d6b%22/%3E%3Cpath%20d%3D%22M8.5%2013.3A8%208%200%201%201%208.5%2018.7M7.5%208v5.5H13%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223%22%20fill%3D%22%23f0ad24%22/%3E%3C/svg%3E" alt="">Perkback</div><button type="button" data-go="overview">Overview</button><button type="button" data-go="checkin">Check-in<b id="badge"></b></button><button type="button" data-go="customers">Customers</button><button type="button" data-go="messages">Follow-ups</button><button type="button" data-go="rewards">Rewards</button><button type="button" data-go="reports">Reports</button><button type="button" data-go="more">More</button><button type="button" data-go="admin" hidden>Admin</button><div id="navFoot"><button type="button" id="mode"></button><button type="button" id="navOut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H4V3h5M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button></div></nav>
 <main>
 <section>
   <div id="pitch"><div class="pk "><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%234b1d6b%22/%3E%3Cpath%20d%3D%22M8.5%2013.3A8%208%200%201%201%208.5%2018.7M7.5%208v5.5H13%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%223%22%20fill%3D%22%23f0ad24%22/%3E%3C/svg%3E" alt="">Perkback</div><h2>Turn first visits into regulars</h2>
@@ -170,7 +174,7 @@ body.app.menu nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #00
     <label>Social media links, one per line<textarea name="socials" rows="2"></textarea></label>
     <label>Booking or ordering link<input name="booking_url" type="url" placeholder="https://"></label>
     <label>Logo (PNG, JPG or WebP, up to 1 MB)<input name="logo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-    <label>Brand colour<input name="brand_color" type="color" value="#4b1d6b"></label>
+    <label>Brand colour (for your customer card and QR poster)<input name="brand_color" type="color" value="#4b1d6b"></label>
     <label>Message customers by<select name="channel"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="email">Email</option></select></label>
     <button>Save business</button> <button type="button" class="link cancel" hidden>Cancel</button>
   </form>
@@ -341,7 +345,7 @@ body.app.menu nav{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #00
 <p><button value="ok">Confirm</button> <button value="" class="link" formnovalidate>Cancel</button></p></form></dialog>
 <div id="toast" role="status" hidden></div>
 <div id="poster"></div>
-<button type="button" id="mode"></button>
+
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
@@ -356,12 +360,15 @@ const auth = $('auth'), biz = $('biz'), prog = $('prog');
 let db, bizId;
 
 function show(id, title) {
-  document.body.classList.toggle('app', id === 'home');
+  const form = id === 'biz' || id === 'prog';
+  document.body.classList.toggle('app', form || id === 'home');
+  document.body.classList.toggle('form', form);
+  document.body.classList.toggle('setup', form && !business);
+  applyMode();
   document.body.dataset.view = id;
-  if (id === 'home') $('navFoot').append($('mode')); else document.body.append($('mode'));
   ['auth','biz','prog','home','join','my'].forEach(x => $(x).hidden = x !== id);
   $('title').textContent = title;
-  $('out').hidden = id === 'auth' || isCustomer;
+  $('out').hidden = true;
 }
 const check = r => { if (r.error) throw r.error; return r; };
 
@@ -377,7 +384,7 @@ async function run(form, fn) {
 function preview() {
   if (isCustomer || !$('home').hidden) return;
   const reward = prog.reward.value, n = +prog.threshold.value || 10, stamp = prog.kind.value === 'stamp';
-  theme(biz.brand_color.value); $('card').style.removeProperty('--brand');
+  
   $('pName').textContent = biz.name.value || 'Your business';
   $('stamps').replaceChildren(...Array.from({length: stamp ? Math.min(n, 20) : 0}, (_, i) => {
     const s = document.createElement('i'); if (i < 3) s.className = 'on'; return s;
@@ -388,7 +395,7 @@ function preview() {
 }
 document.addEventListener('input', preview);
 
-async function route() {
+async function route(quiet) {
   const { data: { session } } = await db.auth.getSession();
   if (!session) return show('auth', 'Sign in');
   const mine = async () => check(await db.from('business_members').select('business_id, role').eq('user_id', session.user.id).limit(1)).data;
@@ -412,6 +419,7 @@ async function route() {
   preview();
   await loadStaff(b, p);
   document.title = b.name;
+  if (quiet && document.body.classList.contains('form')) return;
   show('home', b.name);
 }
 
@@ -466,7 +474,7 @@ biz.onsubmit = e => { e.preventDefault(); run(biz, async () => {
   check(await db.from('businesses').update({ ...rest, name, industry, terms: { visit: WORDS[industry] }, channels: [channel],
     services: list(services, ','), socials: { links: list(socials, '\n') } }).eq('id', bizId));
   biz.logo.value = '';
-  await route();
+  await afterSave();
 }); };
 
 prog.onsubmit = e => { e.preventDefault(); run(prog, async () => {
@@ -483,7 +491,7 @@ prog.onsubmit = e => { e.preventDefault(); run(prog, async () => {
     check(await db.from('rewards').update({ expires_at: input.value ? `${input.value}T23:59:59+02:00` : null }).eq('id', input.dataset.id));
   if (programme) check(await db.from('businesses').update({ referral_on: prog.refOn.checked,
     referrer_bonus: +prog.refMine.value, friend_bonus: +prog.refFriend.value }).eq('id', bizId));
-  await route();
+  await afterSave();
 }); };
 
 const params = new URLSearchParams(location.search);
@@ -499,20 +507,24 @@ function menu(open) { document.body.classList.toggle('menu', open); $('burger').
 $('burger').onclick = e => { e.stopPropagation(); menu(!document.body.classList.contains('menu')); };
 document.addEventListener('click', e => { if (!e.target.closest('nav') || e.target.closest('[data-go], #navOut')) menu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
-function setLight(dark) {
+const device = matchMedia('(prefers-color-scheme: dark)');
+let night = null;  // null: follow the device
+try { night = localStorage.getItem('night'); } catch {}
+function applyMode() {
+  const dark = document.body.classList.contains('app') && night !== null ? night === '1' : device.matches;
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('mode').textContent = dark ? '☀' : '☾';
-  $('mode').title = dark ? 'Switch to day mode' : 'Switch to night mode';
-  $('mode').setAttribute('aria-label', $('mode').title);
+  $('mode').textContent = dark ? '☀  Day mode' : '☾  Night mode';
 }
-let night = false;
-try { night = localStorage.getItem('night') === '1'; } catch {}
-setLight(night);
-$('mode').onclick = () => { night = !night; setLight(night); try { localStorage.setItem('night', night ? '1' : '0'); } catch {} };
-function theme(color) {
+applyMode();
+device.addEventListener('change', applyMode);
+$('mode').onclick = () => {
+  night = document.documentElement.dataset.theme === 'dark' ? '0' : '1'; applyMode();
+  try { localStorage.setItem('night', night); } catch {}
+};
+function theme(color, target = document.documentElement) {
   const n = parseInt((color || '#4b1d6b').slice(1), 16);
   const light = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150;
-  const root = document.documentElement.style;
+  const root = target.style;
   root.setProperty('--brand', color || '#4b1d6b');
   root.setProperty('--on', light ? '#1a1220' : '#ffffff');
   root.setProperty('--shade', light ? '4%' : '38%');
@@ -528,6 +540,7 @@ async function poster() {
   const img = (src, cls) => Object.assign(document.createElement('img'), { src, className: cls, alt: '' });
   const block = (cls, ...children) => { const d = el('div', '', cls); d.append(...children); return d; };
   const picture = img(code.toDataURL(), 'code');
+  theme(business.brand_color, $('poster'));
   const top = block('top', ...(business.logo_url ? [img(business.logo_url, 'logo')] : []), el('h1', business.name), el('p', 'Join our rewards'));
   const steps = block('steps', ...['Scan with your phone camera', 'Enter your name and number', 'Collect rewards on every visit']
     .map((text, i) => block('', el('b', i + 1), el('span', text))));
@@ -553,7 +566,10 @@ function go(tab) {
   document.querySelectorAll('[data-go]').forEach(b => b.toggleAttribute('aria-current', b.dataset.go === tab));
   scrollTo(0, 0);
 }
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+  if (document.body.classList.contains('form')) closeForm();
+  go(b.dataset.go);
+});
 go('overview');
 function ask(text, number) {
   const d = $('dlg'), input = $('dlgInput');
@@ -788,7 +804,18 @@ $('editProg').onclick = () => {
   prog.refOn.checked = business.referral_on; prog.refMine.value = business.referrer_bonus; prog.refFriend.value = business.friend_bonus;
   editMode(true); show('prog', 'Programme settings'); preview();
 };
-document.querySelectorAll('.cancel').forEach(x => x.onclick = () => route().catch(e => $('msg').textContent = e.message));
+document.querySelectorAll('.cancel').forEach(x => x.onclick = () => closeForm());
+function closeForm() {  // uses what is already loaded, so there is no wait
+  editMode(false); show('home', business.name); logo(business.logo_url); $('pName').textContent = business.name;
+  const open = rewards.filter(live);
+  circles(open.at(-1)?.threshold ?? 0, 0);
+  $('pReward').textContent = open.map(x => `${x.title} at ${x.threshold}`).join(', ') || 'No active rewards';
+}
+function afterSave() {  // on first setup wait for the dashboard; later, return at once and refresh behind
+  if (!business) return route();
+  closeForm(); toast('Saved.');
+  route(true).catch(e => toast(e.message));
+}
 const rw = $('rw');
 const live = r => r.active && (!r.expires_at || new Date(r.expires_at) > new Date());
 const sast = d => new Date(d).toLocaleDateString('en-CA', { timeZone: 'Africa/Johannesburg' });
@@ -921,7 +948,7 @@ async function loadStaff(b, p, r) {
   await loadTeam();
   const plan = b.plan_id && check(await db.from('plans').select('name').eq('id', b.plan_id).single()).data;
   $('myPlan').textContent = `Plan: ${plan?.name ?? 'none yet'}. Status: ${b.sub_status.replace('_', ' ')}.${b.paid_until ? ` Paid until ${day(b.paid_until)}.` : ''}`;
-  logo(b.logo_url); $('pName').textContent = b.name; theme(b.brand_color); $('card').style.removeProperty('--brand');
+  logo(b.logo_url); $('pName').textContent = b.name; $('card').style.removeProperty('--brand');
   const hour = new Date().getHours();
   $('hello').textContent = `Good ${hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, ${b.name}`;
   rewards = check(await db.from('rewards').select('*').eq('business_id', bizId).order('threshold')).data;
